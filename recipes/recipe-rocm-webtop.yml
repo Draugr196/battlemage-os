@@ -1,7 +1,7 @@
 ---
 name: battlemage-rocm-webtop
 description: A balanced distro for security and performance 
-base-image: ghcr.io/ublue-os/silverblue
+base-image: ghcr.io/ublue-os/silverblue-main
 image-version: 44
 
 modules:
