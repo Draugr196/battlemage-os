@@ -1,0 +1,14 @@
+[Unit]
+Description=Allow containers to use GPU device nodes (SELinux)
+ConditionSecurity=selinux
+DefaultDependencies=no
+After=local-fs.target
+Before=sysinit.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/setsebool container_use_devices=on
+RemainAfterExit=yes
+
+[Install]
+WantedBy=sysinit.target

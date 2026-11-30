@@ -11,12 +11,8 @@ modules:
   - type: files
     files:
       - source: system
-        destination: / # copies files/system/* (* means everything inside it) into your image's root folder /
+        destination: /
 
-#  - type: script
-#    snippets:
-#      - rm -f /etc/dnf/protected.d/sudo.conf
-#      - dnf remove sudo -y
   - type: dnf
     repos:
       nonfree: rpmfusion
@@ -25,14 +21,9 @@ modules:
       files:
         - https://repo.librewolf.net/librewolf.repo
         - https://pkgs.tailscale.com/stable/fedora/tailscale.repo
-        #- https://download1.rpmfusion.org/free/fedora #/rpmfusion-free-release-%OS_VERSION%.noarch.rpm
-        #- https://download1.rpmfusion.org/nonfree/fedora #/rpmfusion-nonfree-release-%OS_VERSION%.noarch.rpm
     group-install:
-      #with-optional: true
       packages:
-        #- workstation-product
         - gnome-desktop
-        #- desktop-accessibility
     replace:
       - from-repo: rpmfusion-free
         allow-erasing: true
@@ -97,15 +88,11 @@ modules:
 
     remove:
       packages:
-        # example: removing firefox (in favor of the flatpak)
-        
-        # "firefox" is the main package, "firefox-langpacks" is a dependency
         - firefox
-        - firefox-langpacks # also remove firefox dependency (not required for all packages, this is a special case)
+        - firefox-langpacks
         - gnome-shell-extension-window-list
         - gnome-boxes
         - gnome-software
-        #- sudo
         
   - type: systemd
     system:
@@ -121,13 +108,10 @@ modules:
         - kdump.service
         - systemd-coredump.socket
         - rpcbind.service
-        #- rpcbind.socket
         - debug-shell.service
-        #- ctrl-alt-del.target
 
   - type: gnome-extensions
     install:
-      #- 19
       - 1160
       - 615
       - 517
@@ -138,7 +122,6 @@ modules:
       - Background Logo
       - Launch New Instance
       - Places Status Indicator
-      #- Window List
   - type: gschema-overrides
   - type: script
     scripts:
@@ -146,25 +129,19 @@ modules:
     snippets:
       - chmod -R +x /usr/share/gnome-shell/extensions/ding@rastersoft.com/app/
       - mkdir -p /etc/default && useradd -D -s /usr/bin/fish
-        #- wget -qO- https://git.io/papirus-folders-install | sh
-        #- papirus-folders -C grey --theme Papirus
-        #- papirus-folders -C grey --theme Papirus-Dark
       - rm -f /usr/share/plymouth/themes/spinner/watermark.png
       - update-crypto-policies --set BATTLEMAGE
       - rm -f /etc/dnf/protected.d/sudo.conf
       - rm -f /usr/share/dnf5/libdnf.conf.d/protect-sudo.conf
       - dnf remove -y sudo --setopt=protected_packages=,
-      #- dnf remove  sudo-python-plugin
       - printf '%s\n' '{"modules":{"brew":{"disable":true}}}' > /etc/uupd/config.json
       
   - type: default-flatpaks
     configurations:
-      - notify: true # Send notification after install/uninstall is finished (true/false)
+      - notify: true
         scope: system
-        # If no repo information is specified, Flathub will be used by default
-        install: # system flatpaks we want all users to have and not remove
+        install:
           - com.github.tchx84.Flatseal
           - io.github.kolunmi.Bazaar
           - com.ranfdev.DistroShelf
-      - scope: user # Also add Flathub user repo, but no user packages
-
+      - scope: user

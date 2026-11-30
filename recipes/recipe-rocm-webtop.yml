@@ -1,0 +1,39 @@
+---
+name: battlemage-rocm-webtop
+description: A balanced distro for security and performance 
+base-image: ghcr.io/ublue-os/silverblue
+image-version: 44
+
+modules:
+
+  - from-file: common.yml
+  - from-file: webtop.yml
+  
+  - type: files
+    files:
+      - source: rocm
+        destination: /
+
+  - type: dnf
+    repos:
+      files:
+        - amd-container-toolkit.repo
+    install:
+      packages:
+        - rocminfo
+        - rocm-smi
+        - rocm-core
+        - rocm-hip
+        - hipcc hiprt
+        - rocm-runtime
+        - rocm-bandwidth-test
+        - amd-container-toolkit
+
+  - type: systemd
+    system:
+      enabled:
+        - container-gpu-selinux.service
+
+  - type: initramfs
+
+  - type: signing

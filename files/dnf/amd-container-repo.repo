@@ -1,0 +1,7 @@
+[amd-container-toolkit]
+name=amd-container-toolkit
+baseurl=https://repo.radeon.com/amd-container-toolkit/el9/main/
+enabled=1
+priority=50
+gpgcheck=1
+gpgkey=https://repo.radeon.com/rocm/rocm.gpg.key
