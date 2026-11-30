@@ -14,9 +14,6 @@ modules:
         destination: /
 
   - type: dnf
-    repos:
-      files:
-        - amd-container-toolkit.repo
     install:
       packages:
         - rocminfo
