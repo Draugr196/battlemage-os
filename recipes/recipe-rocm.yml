@@ -14,7 +14,7 @@ modules:
         destination: /
   - type: script
     snippets:
-      - dnf update -y
+      - dnf makecache --refresh -y
   - type: dnf
     install:
       packages:
