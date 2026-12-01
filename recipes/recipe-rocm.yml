@@ -12,12 +12,10 @@ modules:
     files:
       - source: rocm
         destination: /
-  - type: script
-    snippets:
-      - dnf makecache --refresh -y
   - type: dnf
     repos:
-      - amd-container-toolkit.repo
+      files:
+        - amd-container-toolkit.repo
     install:
       packages:
         - rocminfo
