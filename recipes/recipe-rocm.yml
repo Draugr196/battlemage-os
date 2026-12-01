@@ -16,6 +16,8 @@ modules:
     snippets:
       - dnf makecache --refresh -y
   - type: dnf
+    repos:
+      - amd-container-toolkit.repo
     install:
       packages:
         - rocminfo
