@@ -32,7 +32,7 @@ jobs:
           - recipe-nvidia-webtop.yml
           - recipe-webtop.yml
           - recipe-rocm.yml
-          - recipe-rocm-webtop-yml
+          - recipe-rocm-webtop.yml
           #- recipe-test.yml
     steps:
       # the build is fully handled by the reusable github action
