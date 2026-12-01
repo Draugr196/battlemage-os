@@ -31,7 +31,7 @@ modules:
   - type: systemd
     system:
       enabled:
-        - container-gpu-selinux.service
+        - containers-gpu-selinux.service
 
   - type: initramfs
 
