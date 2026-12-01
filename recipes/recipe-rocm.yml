@@ -7,12 +7,14 @@ image-version: 44
 modules:
 
   - from-file: common.yml
-  
+ 
   - type: files
     files:
       - source: rocm
         destination: /
-
+  - type: script
+    snippets:
+      - dnf update -y
   - type: dnf
     install:
       packages:
@@ -20,7 +22,8 @@ modules:
         - rocm-smi
         - rocm-core
         - rocm-hip
-        - hipcc hiprt
+        - hipcc
+        - hiprt
         - rocm-runtime
         - rocm-bandwidth-test
         - amd-container-toolkit

@@ -27,10 +27,10 @@ jobs:
       matrix:
         recipe:
           # !! Add your recipes here
-          - recipe.yml
-          - recipe-nvidia.yml
-          - recipe-nvidia-webtop.yml
-          - recipe-webtop.yml
+         # - recipe.yml
+         # - recipe-nvidia.yml
+         # - recipe-nvidia-webtop.yml
+         # - recipe-webtop.yml
           - recipe-rocm.yml
          # - recipe-rocm-webtop-yml
           #- recipe-test.yml
