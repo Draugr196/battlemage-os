@@ -8,12 +8,11 @@ modules:
 
   - from-file: common.yml
   - from-file: webtop.yml
-  
+ 
   - type: files
     files:
       - source: rocm
         destination: /
-
   - type: dnf
     repos:
       files:
@@ -24,7 +23,8 @@ modules:
         - rocm-smi
         - rocm-core
         - rocm-hip
-        - hipcc hiprt
+        - hipcc
+        - hiprt
         - rocm-runtime
         - rocm-bandwidth-test
         - amd-container-toolkit
@@ -32,7 +32,7 @@ modules:
   - type: systemd
     system:
       enabled:
-        - container-gpu-selinux.service
+        - containers-gpu-selinux.service
 
   - type: initramfs
 
